@@ -1,7 +1,7 @@
 {
   "name": "wildapricot-playwright-tests",
   "version": "1.0.0",
-  "description": "Small Playwright + TS E2E suite for Wild Apricot (Join Us flow)",
+  "description": "Small Playwright + TS E2E suite for Wild Apricot (Admin Events create/delete)",
   "scripts": {
     "test": "playwright test",
     "test:headed": "playwright test --headed --workers=1",

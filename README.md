@@ -1,6 +1,6 @@
-# Wild Apricot Playwright suite (Join Us)
+# Wild Apricot Playwright suite (Admin Events)
 
-Small Playwright + TypeScript E2E suite focused on the **Membership / Join Us** flow.
+Small Playwright + TypeScript E2E suite focused on the **Admin View → Events → Create event** flow.
 
 ## Setup
 
@@ -44,11 +44,12 @@ Small Playwright + TypeScript E2E suite focused on the **Membership / Join Us** 
 ## What’s in here
 
 - `pages/LoginPage.ts` – logs into the tenant (uses visible-only selectors)
-- `pages/MembershipJoinUsPage.ts` – selects **Basic Membership**, fills the application form, gets to **Review and confirm**
-- `tests/e2e/membership-joinus.spec.ts` – happy path
-- `tests/validation/form-validation.spec.ts` – negative: invalid login + blank Join Us submit
+- `pages/AdminPage.ts` – switches to Admin View
+- `pages/AdminEventsPage.ts` – opens Events list + starts event creation
+- `pages/EventFormPage.ts` – fills the event form + saves + deletes
+- `tests/e2e/event-create.spec.ts` – happy path (create + delete event)
 
 ## Notes
 
 - Credentials come from env (`TEST_EMAIL` / `TEST_PASSWORD`). Don’t commit real creds.
-- The Join Us flow stays on the same `/page-1075173` URL while progressing; assertions use UI state.
+- This suite assumes your account has access to Admin View and Events.

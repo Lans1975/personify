@@ -1,10 +1,14 @@
 import { test as base } from "@playwright/test";
 import { LoginPage } from "../pages/LoginPage";
-import { MembershipJoinUsPage } from "../pages/MembershipJoinUsPage";
+import { AdminPage } from "../pages/AdminPage";
+import { AdminEventsPage } from "../pages/AdminEventsPage";
+import { EventFormPage } from "../pages/EventFormPage";
 
 type TestFixtures = {
   loginPage: LoginPage;
-  membershipJoinUsPage: MembershipJoinUsPage;
+  adminPage: AdminPage;
+  adminEventsPage: AdminEventsPage;
+  eventFormPage: EventFormPage;
 };
 
 export const test = base.extend<TestFixtures>({
@@ -13,9 +17,19 @@ export const test = base.extend<TestFixtures>({
     await use(loginPage);
   },
 
-  membershipJoinUsPage: async ({ page }, use) => {
-    const membershipJoinUsPage = new MembershipJoinUsPage(page);
-    await use(membershipJoinUsPage);
+  adminPage: async ({ page }, use) => {
+    const adminPage = new AdminPage(page);
+    await use(adminPage);
+  },
+
+  adminEventsPage: async ({ page }, use) => {
+    const adminEventsPage = new AdminEventsPage(page);
+    await use(adminEventsPage);
+  },
+
+  eventFormPage: async ({ page }, use) => {
+    const eventFormPage = new EventFormPage(page);
+    await use(eventFormPage);
   },
 });
 
